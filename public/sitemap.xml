@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Troque SEU-DOMINIO pelo domínio real ao publicar -->
+  <url><loc>https://SEU-DOMINIO/</loc><priority>1.0</priority></url>
+  <url><loc>https://SEU-DOMINIO/#sobre</loc><priority>0.7</priority></url>
+  <url><loc>https://SEU-DOMINIO/#modalidades</loc><priority>0.8</priority></url>
+  <url><loc>https://SEU-DOMINIO/#estrutura</loc><priority>0.7</priority></url>
+  <url><loc>https://SEU-DOMINIO/#contato</loc><priority>0.8</priority></url>
+</urlset>

@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/* ============================================================
+   NEXT FIT — tokens de design (Tailwind v4)
+   Vermelho = destaque principal · preto/branco = base · amarelo só em microdetalhes
+   ============================================================ */
+@theme {
+  --color-ink: #0a0a0b;
+  --color-ink-2: #141416;
+  --color-paper: #f6f5f2;
+  --color-bone: #f7f6f2;
+  --color-brand: #e11d2a;
+  --color-brand-deep: #8d0e16;
+  --color-brand-theme: #c4111c;
+  --color-gold: #ffc21a;
+
+  --font-display: "Barlow Condensed", "Arial Narrow", "Arial Black", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-script: "Caveat", "Brush Script MT", cursive;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-wave: nf-wave var(--wave-speed, 1.2s) ease-in-out infinite;
+  --animate-fade-up: nf-fade-up 0.7s var(--ease-expo) both;
+  --animate-pop: nf-pop 0.55s var(--ease-back) both;
+  --animate-shake: nf-shake 0.45s ease-in-out;
+  --animate-spin-slow: spin 28s linear infinite;
+  --animate-spin-rev: nf-spin-rev 40s linear infinite;
+  --animate-scroll-cue: nf-scroll-cue 1.8s var(--ease-quart) infinite;
+  --animate-pulse-ring: nf-pulse-ring 2.4s var(--ease-expo) infinite;
+
+  @keyframes nf-wave {
+    0%, 100% { transform: scaleY(0.28); opacity: 0.45; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+  @keyframes nf-fade-up {
+    from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes nf-pop {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes nf-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(3px); }
+  }
+  @keyframes nf-spin-rev { to { transform: rotate(-360deg); } }
+  @keyframes nf-scroll-cue {
+    0% { transform: translateY(-100%); }
+    60%, 100% { transform: translateY(100%); }
+  }
+  @keyframes nf-pulse-ring {
+    0% { transform: scale(0.8); opacity: 0.7; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+}
+
+/* Keyframes usados por estilo inline (fora do @theme para não serem descartados) */
+@keyframes nf-lb-next {
+  from { opacity: 0; transform: translateX(8%) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes nf-lb-prev {
+  from { opacity: 0; transform: translateX(-8%) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes nf-disc {
+  from { opacity: 0; transform: scale(0.82) rotate(-18deg); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* Cores que mudam com o scroll (interpoladas em src/motion/useScrollTheme.ts) */
+@theme inline {
+  --color-page: var(--page-bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+}
+
+@custom-variant hover-fine (@media (hover: hover) and (pointer: fine) { &:hover });
+
+@utility container-nf {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4.4vw, 64px);
+}
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+}
+@utility text-outline {
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px var(--stroke, rgba(255, 255, 255, 0.35));
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@layer base {
+  :root {
+    --page-bg: #0a0a0b;
+    --fg: #f7f6f2;
+    --fg-muted: rgba(247, 246, 242, 0.68);
+    --line: rgba(255, 255, 255, 0.12);
+    --card: #141416;
+    --header-h: 76px;
+    color-scheme: dark;
+  }
+  html {
+    scroll-padding-top: var(--header-h);
+    -webkit-text-size-adjust: 100%;
+  }
+  html:not([data-motion="soft"]) { scroll-behavior: smooth; }
+  body {
+    background: var(--page-bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  ::selection { background: var(--color-brand); color: #fff; }
+  img { user-select: none; -webkit-user-drag: none; }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  /* Cursor próprio desligado durante o arraste em carrosséis */
+  [data-dragging="true"] { cursor: grabbing; }
+}
+
+/* Modo "soft" (sistema pede menos movimento): animações decorativas em laço param */
+html[data-motion="soft"] .animate-wave { animation: none; }
+
+/* Cabeçalho: cores conforme a seção que está por baixo (data-htheme no <html>) */
+@layer components {
+  .nf-header {
+    --hbg: rgba(10, 10, 11, 0.82);
+    --hfg: #f7f6f2;
+    --hmuted: rgba(247, 246, 242, 0.7);
+    --hline: rgba(255, 255, 255, 0.12);
+    --logo-accent: var(--color-brand);
+    --logo-mark: var(--color-brand);
+    --cta-bg: var(--color-brand);
+  }
+  html[data-htheme="white"] .nf-header {
+    --hbg: rgba(246, 245, 242, 0.86);
+    --hfg: #0c0c0d;
+    --hmuted: rgba(12, 12, 13, 0.66);
+    --hline: rgba(12, 12, 13, 0.12);
+  }
+  html[data-htheme="red"] .nf-header {
+    --hbg: rgba(196, 17, 28, 0.9);
+    --hfg: #fff;
+    --hmuted: rgba(255, 255, 255, 0.85);
+    --hline: rgba(255, 255, 255, 0.3);
+    --logo-accent: var(--color-ink);
+    --logo-mark: #fff;
+    --cta-bg: var(--color-ink);
+  }
+  html[data-menu="open"] .nf-header {
+    --hfg: #f7f6f2;
+    --hmuted: rgba(247, 246, 242, 0.7);
+    --logo-accent: var(--color-brand);
+    --logo-mark: var(--color-brand);
+  }
+}
